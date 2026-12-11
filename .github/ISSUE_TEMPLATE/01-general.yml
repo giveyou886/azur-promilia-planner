@@ -1,0 +1,74 @@
+# Copyright (C) 2026 Azur Promilia Planner contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: 通用反馈
+description: 提交问题反馈、数据纠错、功能建议或使用疑问。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先搜索已有反馈；截图请遮盖账号和其他私人信息。
+  - type: dropdown
+    id: category
+    attributes:
+      label: 反馈类型
+      options:
+        - 问题反馈
+        - 数据纠错
+        - 功能建议
+        - 使用疑问
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 反馈描述
+      description: 说明当前表现或遇到的情况，以及希望得到的结果。建议和疑问不需要提供故障复现步骤。
+      placeholder: |
+        问题反馈：当前发生了什么，希望正常时怎样？
+        数据纠错：现有记录哪里不对，希望如何修正？
+        功能建议：目前哪里不方便，希望怎样改善？
+        使用疑问：你正在做什么，希望弄清什么？
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 工具版本或观察日期（可选）
+      description: 工具版本可在页面底部查看；数据纠错也可填写观察日期或游戏版本，不清楚可留空。
+    validations:
+      required: false
+  - type: input
+    id: environment
+    attributes:
+      label: 打开方式、浏览器与设备（可选）
+      placeholder: 例如在线网页或离线 HTML；Windows + Edge、Android + Chrome。
+    validations:
+      required: false
+  - type: textarea
+    id: related-targets
+    attributes:
+      label: 涉及的角色、装备与设置（可选）
+      description: 与反馈有关时，可填写角色、装备、副本、已有份数、来源开关等。
+    validations:
+      required: false
+  - type: textarea
+    id: observations
+    attributes:
+      label: 复现步骤或观察记录（可选）
+      description: 仅在有助于说明反馈时填写；数据问题可补充游戏内观察，功能建议或使用疑问可留空。
+    validations:
+      required: false
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果或建议修改（可选）
+      description: 可补充希望的操作方式、正确数值或修正方向；前面已经说明的内容不必重复。
+    validations:
+      required: false
+  - type: textarea
+    id: attachments
+    attributes:
+      label: 截图与补充信息（可选）
+      description: 可添加截图、公开参考链接或脱敏后的最小示例，不必上传完整个人方案。
+    validations:
+      required: false

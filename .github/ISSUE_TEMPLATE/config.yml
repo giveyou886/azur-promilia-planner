@@ -1,1 +1,4 @@
-blank_issues_enabled: true
+# Copyright (C) 2026 Azur Promilia Planner contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Route all ordinary feedback through the general form.
+blank_issues_enabled: false
