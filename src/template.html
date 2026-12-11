@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Copyright (C) 2026 Azur Promilia Planner contributors
+SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金装获取规划 · 蓝色星原</title><style>/*__STYLE__*/</style></head>
+<body>
+<header class="topbar"><div class="brand"><span class="brandmark">✦</span><span>蓝色星原 <small>装备规划室</small></span></div><nav><button id="import-button" class="quiet">导入方案</button><button id="export-button" class="quiet">导出方案</button><button id="reset-button" class="quiet reset-plan">恢复默认</button></nav></header>
+<main>
+<section class="intro"><div><p class="eyebrow">AZUR PROMILIA · EQUIPMENT PLANNER</p><h1>让每次出发，都更接近毕业<span>。</span></h1><p class="lead">选定角色金装，合并全队缺口，找到值得一起刷的副本。</p></div><div class="offline"><span></span>本地离线运行<small id="save-status" role="status">方案自动保存在此浏览器</small></div></section>
+<section id="stats" class="stats" aria-label="规划概况"></section>
+<div class="workspace">
+<aside class="team-panel panel"><div class="panel-heading"><div><span class="step">01 / 配装</span><h2>我的规划角色</h2></div><button id="add-character" class="primary">＋ 添加角色</button></div><p class="hint team-hint">一键应用推荐，也能逐槽自定义或清空。只规划已选装备，无需补齐五件；每名角色独立计数。</p><div id="roster"></div><div class="team-footer"><button id="example-button" class="text-button">载入小玉 + 末音示例</button><button id="clear-button" class="text-button muted">清空角色</button></div></aside>
+<section class="results-panel"><div class="panel planning-controls"><div class="panel-heading"><div><span class="step">02 / 获取</span><h2>合并需求，一起规划</h2></div><button id="plan-button" class="primary">重新规划 ↗</button></div><div class="controls"><label>排序目标<select id="objective"><option value="coverage">优先覆盖多个角色</option><option value="priority">按左侧角色顺序优先</option></select></label><button id="sources-button" class="quiet">可刷副本设置</button></div><div class="control-bottom"><label class="check"><input id="include-crisis" type="checkbox">纳入危机讨伐（消耗讨伐券）</label><span id="excluded-count" class="hint"></span></div></div>
+<div class="tabs" role="tablist" aria-label="规划内容"><button class="tab active" data-tab="routes" role="tab" aria-selected="true">刷取顺序 <span id="route-count">0</span></button><button class="tab" data-tab="inventory" role="tab" aria-selected="false">需求与库存 <span id="need-count">0</span></button><button class="tab" data-tab="forge" role="tab" aria-selected="false">锻造参考</button><button id="export-plan" class="text-button">导出清单 ↓</button></div>
+<div id="result-content" aria-live="polite"></div>
+</section></div>
+<details class="method panel"><summary>使用说明与规划规则</summary><div class="method-body"><p>选择任意角色后，可以应用系统推荐、已有理论配装或自定义。每个槽位均可清空，无需选满五件。理论配装目前覆盖涂山小玉与末音，适用范围可在角色卡片内展开查看。</p><p>库存填写已持有总份数，包含正在穿戴的装备。每名角色独立占用一份，有限库存按左侧角色顺序分配。只统计已选装备，不区分同件装备的随机品阶、强化和副词条。</p><p>默认优先安排能覆盖更多角色缺口的副本，再比较缺少份数和装备种类。同件装备只分配一个主刷来源，这是覆盖建议，不保证最少体力或次数。常规委托仅保留难度Ⅴ。掉率未知，不估算毕业次数。</p><p>单次消耗为领取宝箱的成本。按账号解锁进度在“可刷副本设置”排除不可用入口；危机讨伐消耗凭证，默认不纳入。锻造按手填尝试次数汇总基础材料，可选材料与定向费用另计，不保证产出目标数量。</p><p>方案自动保存在当前浏览器，程序不主动上传。移动文件、换浏览器或改用网页版前，先导出 JSON，再到新页面导入。逐槽清空装备或移除单个角色不会删除已有库存。“清空角色”会清空所有角色、库存和锻造队列，保留排序与副本设置。顶部“恢复默认”会清空整个方案并恢复默认选项。两项操作均立即生效。</p></div></details>
+<details class="method panel"><summary>开源许可与图片说明</summary><div class="method-body"><p>Copyright (C) 2026 Azur Promilia Planner contributors。原创程序代码采用 GPL-3.0-or-later（可选择 GPL 第 3 版或自由软件基金会发布的任何后续版本），可依该许可修改和再分发，不提供任何保证。<a href="LICENSE">查看许可证</a> · <a href="THIRD_PARTY_NOTICES.md">图片及第三方内容说明</a> · <a href="ASSET_SOURCES.json">逐文件素材范围</a>。游戏图片不纳入代码的 GPL 授权，截图裁剪不改变原有权利归属。</p></div></details>
+<footer>蓝色星原：旅谣 · 非官方装备规划工具 <span id="asset-count"></span></footer>
+</main>
+<dialog id="picker"><div class="dialog-heading"><div><p id="picker-kicker" class="eyebrow"></p><h2 id="picker-title"></h2></div><button id="close-picker" class="icon-button" aria-label="关闭选择窗口">×</button></div><div id="picker-tools"></div><div id="picker-content"></div></dialog>
+<input id="import-file" type="file" accept=".json,application/json" hidden><div id="toast" class="toast" role="status" hidden></div>
+<script id="planner-data" type="application/json">/*__DATA__*/</script><script>/*__CORE__*/</script><script>/*__APP__*/</script>
+</body></html>
