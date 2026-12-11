@@ -6,10 +6,6 @@
 
 下载并完整解压发行包，双击根目录的 `index.html`，使用 Chrome、Edge 等现代浏览器打开。普通使用不需要 Node.js，也不需要运行构建命令。页面使用 119 张裁剪后的游戏截图，解压时请保留图片目录与页面的相对位置。
 
-```text
-https://giveyou886.github.io/azur-promilia-planner/
-```
-
 从 GitHub 获取源码时，可选择仓库的 **Code → Download ZIP**，解压后打开其中的 `index.html`。Release 页面若另有名称含 `offline` 的 ZIP，它是面向直接使用的离线包；名称含 `source` 的附件及 GitHub 自动提供的 **Source code** 是源码归档。
 
 ## 使用流程
