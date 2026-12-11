@@ -2,8 +2,6 @@
 
 为多名角色一起规划五槽金装：选择配装、填写已有数量，再查看合并后的刷取顺序和锻造材料。页面在浏览器内运行，无服务器、无云同步，也无需安装游戏。
 
-当前发行版本为 **1.0.2**（2026-12-11）。本版调整“清空角色”，并将顶部操作改为“恢复默认”，两者点击后立即执行。常规委托仍只保留难度Ⅴ；游戏数据版本与原整理日期不变。
-
 ## 直接使用
 
 下载并完整解压发行包，双击根目录的 `index.html`，使用 Chrome、Edge 等现代浏览器打开。普通使用不需要 Node.js，也不需要运行构建命令。页面使用 119 张裁剪后的游戏截图，解压时请保留图片目录与页面的相对位置。
@@ -73,8 +71,6 @@ npm run check
 python scripts/package-release.py
 ```
 
-输出在 `dist/`，包括名称带 `source` 的对应源码包、名称带 `offline` 的离线包以及 `SHA256SUMS.txt` 校验文件。两个 ZIP 均不包含 `USER_GUIDE.txt` 和 `docs/GITHUB发布指南.md`；这两份指南只保留在独立目录供查阅。完整解压任一发行 ZIP 后，直接打开根目录 `index.html` 即可运行。发布时应一起提供对应版本的源码包、离线包和许可证文件。生成 ZIP 不会自动上传 GitHub 或启用 Pages。
-
 | 路径 | 用途 |
 | --- | --- |
 | `src/` | 页面模板、样式、交互与规划规则 |
@@ -84,8 +80,6 @@ python scripts/package-release.py
 | `index.html` | 已生成的离线入口，也是 Pages 首页 |
 | `.nojekyll` | 静态 Pages 发布标记 |
 | `ASSET_SOURCES.json` | 119 张裁剪截图的逐文件来源、加工方式和权利范围 |
-| `USER_GUIDE.txt` | 详细使用说明，仅独立目录保留，不进入发行 ZIP |
-| `docs/GITHUB发布指南.md` | 详细发布步骤，仅独立目录保留，不进入发行 ZIP |
 
 ## 分享与参与
 
@@ -95,6 +89,5 @@ python scripts/package-release.py
 2. 在仓库 **Settings → Pages** 选择从分支发布，使用实际默认分支及 **/(root)** 目录；等待部署完成后，打开设置页给出的站点地址验证。
 3. 创建标签为 `v1.0.2` 的 Release，附上同版本 `source`、`offline` ZIP 和 `SHA256SUMS.txt`。网站使用解压后的静态文件，ZIP 用作下载附件。
 
-完整发布步骤可在独立目录的 `docs/GITHUB发布指南.md` 查阅；它和 `USER_GUIDE.txt` 都不随两个发行 ZIP 打包。只分享经检查的独立工具文件，不要把研究工作区、原始游戏文件、用户方案或浏览器资料混入仓库。
 
 原创代码采用 **GPL-3.0-or-later**：接收者可选择 GPL 第 3 版或自由软件基金会发布的任何后续版本。许可证范围见 [LICENSE](LICENSE) 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。游戏名称、数据及裁剪截图涉及的第三方权利单独处理，不属于对原创代码的 GPL 授权承诺。截图裁剪不代表已取得游戏素材授权；公开托管或再次分发图片前，应由发布者确认适用权限，不能将图片标成 GPL 或承诺可自由分发。随包提供对应源码和许可证；完整代码许可条款见 [GNU GPL 第 3 版](https://www.gnu.org/licenses/gpl-3.0.html)。
