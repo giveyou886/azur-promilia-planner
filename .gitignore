@@ -1,0 +1,27 @@
+# Local validation and downloaded personal plans
+test-results/
+dist/
+*.log
+*.crdownload
+金装规划方案*.json
+金装获取清单*.txt
+
+# Development machine files
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+
+# Research workspace and private source dumps never belong in this repository
+input/
+output/
+tools/
+manifest.json
+extraction_audit.json
+profile-*/

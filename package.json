@@ -1,0 +1,14 @@
+{
+  "name": "azur-promilia-planner",
+  "version": "1.0.2",
+  "description": "蓝色星原：旅谣非官方多角色金装获取规划工具，可离线使用。",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/build.js --check",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node scripts/test-browser.js"
+  }
+}

@@ -1,0 +1,3103 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-11",
+  "scope": "仅覆盖逐项列出的文件；未列明或来源未确认的文件，不推定为本项目原创。",
+  "codeLicense": "GPL-3.0-or-later（仅原创程序代码）",
+  "assetLicense": "本项目不授予游戏原素材或其加工版的再授权；截图、裁剪等操作不改变原有权利归属。",
+  "assets": [
+    {
+      "file": "assets/character_101003.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 101003,
+      "name": "寒悠悠",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "810fb3484c823d64cdba4e67eb4b815a3f39c5f53c5288ce98872e32d5238b84"
+    },
+    {
+      "file": "assets/character_101007.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 101007,
+      "name": "芃芃",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "a86d4fde11d7d7774e2e0d032572291458a29fdf3258728af82a01ce95b0f207"
+    },
+    {
+      "file": "assets/character_101008.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 101008,
+      "name": "佩佩",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "e37351d378827413de593d239f04341aba4d3950f95e098f19b6ca36222b580f"
+    },
+    {
+      "file": "assets/character_101010.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 101010,
+      "name": "涂山小玉",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "0438abb824b0f42b94ac61bef3c15c80888f857fffbab6f7b553ade87ba0d06e"
+    },
+    {
+      "file": "assets/character_101014.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 101014,
+      "name": "兰香子",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "7a7a7122f0e7a531e6974b13fbb2f2ac671ea7f5a8fc1cd1d45b47e4a860b0c0"
+    },
+    {
+      "file": "assets/character_102001.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 102001,
+      "name": "莉莉",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "7acf20d794dbcff3a96657916ae09ce4956baac237d00ff7cb174e6eb723bd90"
+    },
+    {
+      "file": "assets/character_103002.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 103002,
+      "name": "红宝石",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "9baa682015c5878c735f646c93e8278a72029844155d701af4d5e6b5e3dcc765"
+    },
+    {
+      "file": "assets/character_107001.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 107001,
+      "name": "西芙莉雅",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "e42429f575a2b34eeec509affcb90eefeafca60d28f597bb76d0750b109e05ff"
+    },
+    {
+      "file": "assets/character_107002.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 107002,
+      "name": "米砂",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "e146bfe0140cc96c5381967facc0a85381fd02fcc96d87913d51e91e0d44c589"
+    },
+    {
+      "file": "assets/character_107003.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 107003,
+      "name": "阿比",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "6788d5a1dbf26bd481632bbf033d2ab52ef4f23e1bf1623dce8aa9443031ccdd"
+    },
+    {
+      "file": "assets/character_108001.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 108001,
+      "name": "忒拉拉",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "088294080c4f887937fc1fd576a1e26d3ea06f6f59cfb1952ca2d13ad301ba11"
+    },
+    {
+      "file": "assets/character_108002.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 108002,
+      "name": "璐璐卡",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "b61372dfb8a59f6119e1355000e47a91bd88352d44515d1c84aab9cba519fede"
+    },
+    {
+      "file": "assets/character_108003.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 108003,
+      "name": "米蒂",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "e55ace1faf2db439c610e7e9dd51f06dde240cc21dcd092c7b4a81761d6c9be9"
+    },
+    {
+      "file": "assets/character_108005.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 108005,
+      "name": "卡塔露",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "a3f72c126a19e7169af0acf220fc1170731707f7348e0429f4da39d742583f58"
+    },
+    {
+      "file": "assets/character_109001.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 109001,
+      "name": "末音",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "129754179be61a74c1468458739b0b0c742cf9271cc4ae17d55034092c483d34"
+    },
+    {
+      "file": "assets/character_109002.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 109002,
+      "name": "夏儿",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "5bf19c3065b6fb257c45ee3087af01eb08c04de91f23072bb0e6e1ca155a1671"
+    },
+    {
+      "file": "assets/character_111001.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 111001,
+      "name": "法兰塔",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "3ec07eccc50a6b5f82e63fbb205896db3165bfffefb9d7ae583bb96a1e91eccc"
+    },
+    {
+      "file": "assets/character_112001.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 112001,
+      "name": "姬瑟贝露",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "9da8436467d5907ba5e732a5c848745d940d9b84769b7172287a60031defc71e"
+    },
+    {
+      "file": "assets/character_112002.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 112002,
+      "name": "艾妮丝",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "80853c813340a89734b43034c7e6b5608c569355abcbb9c865b24a70299627c0"
+    },
+    {
+      "file": "assets/character_199008.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 199008,
+      "name": "枫糖",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "93a0ad0519326fe0f00bf75fa7542e96ae7029ba971909acec5a099d959d4ddf"
+    },
+    {
+      "file": "assets/character_199001.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 199001,
+      "name": "星临者",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "3d4c74a62eb5c1c189fc87af6e8e6e467e830001800ba8030ac306d16cf8153c"
+    },
+    {
+      "file": "assets/character_199002.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 199002,
+      "name": "星临者",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "435d8b6794f01b54c2107ea60cf6d7a2ca400fffceba713d6593e208d2469e89"
+    },
+    {
+      "file": "assets/character_199003.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 199003,
+      "name": "诺诺",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "80c18be243786bb0e2ec5f98d16a890697c1b5e06d1fe6e61d451f9ac3a47394"
+    },
+    {
+      "file": "assets/equipment_1467911.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1467911,
+      "name": "破晓之光",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "f4ec116ee751bdb7f8ded91a40840d4f88e95fd49ddbcd39fdf5bde5a720a559"
+    },
+    {
+      "file": "assets/equipment_1468011.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1468011,
+      "name": "暗华缭乱",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "6f19d9ff913279010fda74ff6a418773aab5dc662236fe443e51c8fcdded086d"
+    },
+    {
+      "file": "assets/equipment_1468111.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1468111,
+      "name": "旷野烈阳",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "fcf24bffb1b33e6eb9db3e47acdd9970c566bcf4853d490c20e55c35bc018194"
+    },
+    {
+      "file": "assets/equipment_1468211.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1468211,
+      "name": "峰折川断",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "430a2fce5dccaf6631bff486ae574a3068d1ec86f0b254df3788983176d40281"
+    },
+    {
+      "file": "assets/equipment_1468311.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1468311,
+      "name": "潮鸣之声",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "ed9ab3a9f89a7de5249ddfb251ef0d7c9ced52709734982a79543ec390c867e5"
+    },
+    {
+      "file": "assets/equipment_1468411.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1468411,
+      "name": "迅霆断岳",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "69f42b3f443195ca084c1c38dc2c58968ded14ed18cd8d45867779c240d136f3"
+    },
+    {
+      "file": "assets/equipment_1468511.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1468511,
+      "name": "雷殛",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "48587a620c9832c0fb63c158e91cbb9a0a259dc1196afb2bb286e42af810af57"
+    },
+    {
+      "file": "assets/equipment_1468611.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1468611,
+      "name": "云啸风吟",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "147909692a11bf4e912915a67c6b9927f4420a0ec450b693137a50ce8c4ffef6"
+    },
+    {
+      "file": "assets/equipment_1468711.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1468711,
+      "name": "不熄的炎光",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "7348eafea364f10263b8d7ef081648c325858454a73181b92c59c56d36a0c294"
+    },
+    {
+      "file": "assets/equipment_1468811.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1468811,
+      "name": "霜雪万年",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "dde3bb276e906ade5dee65e811d1cbf5fbb1e549871cad041ce2657cb60d27d5"
+    },
+    {
+      "file": "assets/equipment_1468911.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1468911,
+      "name": "无光低语",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "4f8bdd3d005144361e60f8aba47cffab775051898e6f699d9c6dcb9e1ffee63b"
+    },
+    {
+      "file": "assets/equipment_1469011.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1469011,
+      "name": "古木之谕",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "e5026b317f0deab228c6b0b37c3c75623906d9a7cd33aba1a79b5aab3d163cd9"
+    },
+    {
+      "file": "assets/equipment_1469111.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1469111,
+      "name": "辉光裂痕",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "94f48f4f471f5adce28882fcdd956df67ce90a3f8a78c83c4cfa8192f13c93bb"
+    },
+    {
+      "file": "assets/equipment_1469211.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1469211,
+      "name": "潮汐圣典",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "672b02568c8f9f83ef5ccb6ae439c87bbac500de2813c8e36b8182dee45df958"
+    },
+    {
+      "file": "assets/equipment_1469311.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1469311,
+      "name": "无瑕重刃",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "ca6aa900b85f912645698bc918c905b9a78e3e1c551eb89715eab40e537f4101"
+    },
+    {
+      "file": "assets/equipment_1469611.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1469611,
+      "name": "凌空",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "79f10b8822c06c0ac98481325007ebdcdd5dff68dca507cef3807bb6f3183401"
+    },
+    {
+      "file": "assets/equipment_1460111.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1460111,
+      "name": "星云同声",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "894eccf208a65dfebe9e922111327f378f92faffe38e3bd38d7e303f2902cf7f"
+    },
+    {
+      "file": "assets/equipment_1460911.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1460911,
+      "name": "巡星之风",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "6e936e0d6f6412ab10840c06db8bf1355d6a330c80b0e346737753982d289614"
+    },
+    {
+      "file": "assets/equipment_1461711.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1461711,
+      "name": "勇者的锐意",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "2c1e6112138c21e1a28eed3a399329033a35db7977872244a0fc501db2e116fe"
+    },
+    {
+      "file": "assets/equipment_1462511.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1462511,
+      "name": "扬戈之意",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "8cebe0276ba202ed2f4bcc5eba471566d3ad24617a3918a6269d31c891f4b529"
+    },
+    {
+      "file": "assets/equipment_1463311.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1463311,
+      "name": "破阻长歌",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "61f5caf04bf6eafe32d837ff140ba1485bebdc1e68a5f69340bab730fdcdc88e"
+    },
+    {
+      "file": "assets/equipment_1464111.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1464111,
+      "name": "青霄决意",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "16f8b0feb03d29b3e6fe555bb9b7975ce6b209e667e49068ea02a49289ab4891"
+    },
+    {
+      "file": "assets/equipment_1464911.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1464911,
+      "name": "归律之诗",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "f24230c8bc684f0ac32b182719e128fd503a98dd41f35d4d22ce98c3083ed06c"
+    },
+    {
+      "file": "assets/equipment_1465911.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1465911,
+      "name": "树海之荫",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "95658403c418bfc48ed704983db52dc50654d6ae38c1625487392711c2757f1b"
+    },
+    {
+      "file": "assets/equipment_1466711.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1466711,
+      "name": "星息流转",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "46c85274a23edbf64a48fc51189f7d7b39aed9a4cf459340857d73a0eb39a4ca"
+    },
+    {
+      "file": "assets/equipment_1467311.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1467311,
+      "name": "战风盈身",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "97ac88935c7337ee8c02834cce98191b3cec4f63f7b4f554c58b5448d383d0d0"
+    },
+    {
+      "file": "assets/equipment_1460211.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1460211,
+      "name": "心之回响",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "08cd029b13ae3a2e34ee8ff204f6d3ac4e5afa0595cb254f8c953791594713d0"
+    },
+    {
+      "file": "assets/equipment_1461011.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1461011,
+      "name": "齐律之履",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "28e34245d722bf6a9816a29020fa6c48748ffa4465dce9c0db968d41db9e33cf"
+    },
+    {
+      "file": "assets/equipment_1461811.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1461811,
+      "name": "勇者的篇章",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "aac83248a392a4f1e0aac7b8d4cafde9c3bf018b94a46e5886f5b10b594eb473"
+    },
+    {
+      "file": "assets/equipment_1462611.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1462611,
+      "name": "凯行之声",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "7b5cace401b2d15c0d8fcf0dbd58c55ffd874dbd059e0b651ab1ecf33d16d4ec"
+    },
+    {
+      "file": "assets/equipment_1463411.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1463411,
+      "name": "破风之锋",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "65d9e1b295364f4a22ba62a82f44bc2f806af9758e59aed28eefd3b283c5c418"
+    },
+    {
+      "file": "assets/equipment_1464211.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1464211,
+      "name": "青霄奏鸣",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "ae09dd05f9ac933e865b02a091f6165f1892f58bb674e8d484ce2babb8b5eb09"
+    },
+    {
+      "file": "assets/equipment_1465011.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1465011,
+      "name": "归律之音",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "396d2cc29015242ff52135c6a0ba71f86da4700e2008dcc567794f3b75f6074d"
+    },
+    {
+      "file": "assets/equipment_1466011.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1466011,
+      "name": "朝露之嬉",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "84632bfa19644485cfe0e6a808623b18c59cb25a0c2d10d84d5fb94cde2c488e"
+    },
+    {
+      "file": "assets/equipment_1466811.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1466811,
+      "name": "星息之光",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "440ee0bba4174e21e02a3db5e061a08f83b8b42a473e2bdc487cc6ebcfb60940"
+    },
+    {
+      "file": "assets/equipment_1467411.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1467411,
+      "name": "战意征痕",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "a10761cbf698cbb91b6802586160b8a33b90e9968e8f6b7a178c897f59d0c9ab"
+    },
+    {
+      "file": "assets/equipment_1460311.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1460311,
+      "name": "裂隙",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "d68114200eb2dbf0bab6abf2660506a735219933886e68c733c247b3e682b700"
+    },
+    {
+      "file": "assets/equipment_1460411.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1460411,
+      "name": "赤焰融星",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "ad3c51bf3362be1d4f72f1c13813cba0d7dcd520a2d91cb150843018b72c8d82"
+    },
+    {
+      "file": "assets/equipment_1460511.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1460511,
+      "name": "翠华响",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "5aa09264fb36853d3c14e6b1048529c6c64b12e6e3d8c4c9e1fcf9f160fd861d"
+    },
+    {
+      "file": "assets/equipment_1461111.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1461111,
+      "name": "逐霆猎响",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "3b9556bf0d7f913e0f4ba70edb6fef72357aac0f5d6f6d48073965e6a5fd6536"
+    },
+    {
+      "file": "assets/equipment_1461211.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1461211,
+      "name": "寒月坠枝",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "88622c4e27471e2e07c19df730c824f12caf49c3c0cf06a7c2996288ce7eee0d"
+    },
+    {
+      "file": "assets/equipment_1461311.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1461311,
+      "name": "静聆森音",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "0cac063c8dc866b312a8f47b58b5a6087492e2fa0a5be7b95fce98b50c026a92"
+    },
+    {
+      "file": "assets/equipment_1461911.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1461911,
+      "name": "曙光坠临",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "6cc2d60c80173b7a15ab6dae81ecb5bc6f57681ccc70d10cbca36b561c10f819"
+    },
+    {
+      "file": "assets/equipment_1462011.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1462011,
+      "name": "彼岸之影",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "de4bf345d29c442cf9798178538307ac2cdc693c7d0e9851b2bf45ed580ccf68"
+    },
+    {
+      "file": "assets/equipment_1462111.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1462111,
+      "name": "耀阳的征途",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "88f189ae7f46315613f349b8cabbf2e02c6744b6fab9586f813f24bea248aea2"
+    },
+    {
+      "file": "assets/equipment_1462711.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1462711,
+      "name": "石心",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "fdb8b8dcdad9852b3b52cb59c20c106cbd55331a94a34d62d8522f7ccf31f498"
+    },
+    {
+      "file": "assets/equipment_1462811.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1462811,
+      "name": "宵时见花",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "6c38d2d986016c8e5f1d989a0acf38933eedb0cd0f2cf6a6f6f90d84a72f2e9c"
+    },
+    {
+      "file": "assets/equipment_1462911.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1462911,
+      "name": "雷唳九霄",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "b05311c3583d0be6ee3b1224819538aaa631c7dddcb651fd0d01a19f43702165"
+    },
+    {
+      "file": "assets/equipment_1463511.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1463511,
+      "name": "乘风巡空",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "6db48133e048844f472b81dbd81075a258e8f2d2edab9c83b37cd25d246e7210"
+    },
+    {
+      "file": "assets/equipment_1463611.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1463611,
+      "name": "冥夜碎魂",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "7205340ad14663ad972868590e5f6426d7cd4a18f140c15f7c122731f526c579"
+    },
+    {
+      "file": "assets/equipment_1463711.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1463711,
+      "name": "落雷的裁决",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "ac8849419071e4dfe6899ba5201ef80a36c0fab72b4b4691d753388e59ce3c93"
+    },
+    {
+      "file": "assets/equipment_1464311.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1464311,
+      "name": "深葬之渊",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "5d71f9a212879b600eca5d56c86d3e5bd30210a039141602ccc71f46026f79db"
+    },
+    {
+      "file": "assets/equipment_1464411.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1464411,
+      "name": "幽月印",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "8384bce6c49b062918d5b8c1a91ec3eca79a0fa74ccd62f96b90b17cc5a5823b"
+    },
+    {
+      "file": "assets/equipment_1464511.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1464511,
+      "name": "日灼荒路",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "fbe712c61290967b7f6818d946779a18cf3d00356263a4d59547a0a694654d54"
+    },
+    {
+      "file": "assets/equipment_1465111.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1465111,
+      "name": "陨霜之花",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "5350522a377dff577a4ed1698280450a0b9b70c6e935aab99be59d5045e3ccf9"
+    },
+    {
+      "file": "assets/equipment_1465211.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1465211,
+      "name": "灼长空",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "1fc16366a16b64349014acde92f91c766c3a95ff58416fa7911dd31adcfaacd4"
+    },
+    {
+      "file": "assets/equipment_1465311.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1465311,
+      "name": "光之颂歌",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "79ba578e599ee55bb386abd766003111da03a76c057d7f18a6585253bebe95c8"
+    },
+    {
+      "file": "assets/equipment_1465411.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1465411,
+      "name": "森与风的盟约",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "d5483be73a4f73f8fad4bf355a4a30756165767fa1bf7b67864b42852cefb750"
+    },
+    {
+      "file": "assets/equipment_1466111.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1466111,
+      "name": "涌泉之礼",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "7f9131dde1b91f6ad365f6062d42c26f2f6f4cc238c9f0e9f866e3171e890736"
+    },
+    {
+      "file": "assets/equipment_1466211.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1466211,
+      "name": "树海同契",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "78e70c53c2a77bdd1b882dce9bdddd03bb1c151b265f3dc8c1e1486efb95ec43"
+    },
+    {
+      "file": "assets/equipment_1466311.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1466311,
+      "name": "圣辉回响",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "5b859d6b3cc22eec064e6f46b46b1883655c6047a4b6789637ae15f57fa556b9"
+    },
+    {
+      "file": "assets/equipment_1466911.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1466911,
+      "name": "翠之息",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "d3a0a7525f77279dba5012b68a6cd489cef02f2b1c1ce203d289bd2c303d8d1f"
+    },
+    {
+      "file": "assets/equipment_1467011.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1467011,
+      "name": "日月轮转",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "0476001350f850e7338b49eec5e66f9d5b520673a857e526f769ba90b1abcc3e"
+    },
+    {
+      "file": "assets/equipment_1467511.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1467511,
+      "name": "惊涛拍壁",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "6c27c527b3e0667146f77a3127d03a676f42b223f433d61de406dc6f49b1bfa2"
+    },
+    {
+      "file": "assets/equipment_1467611.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1467611,
+      "name": "负岳之印",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "fbd5515602fb4623d4453bade75721265c269866288d80df3663afd6e24a8a70"
+    },
+    {
+      "file": "assets/equipment_1469411.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1469411,
+      "name": "锐利之心",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "8c98df739bbf6e8f5da72b03f2731b691f286f15e413dd9ffe194b0a4d22cf52"
+    },
+    {
+      "file": "assets/equipment_1460611.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1460611,
+      "name": "碎星",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "e361efc2fa45967463dc165cc0dc5064de4857f14acb2c3d8d0770407b6bb8f8"
+    },
+    {
+      "file": "assets/equipment_1460711.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1460711,
+      "name": "火华之绽",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "4d0fceee8cd751671eab3515c481e216b4569b4e6ae95a692224e73946cfb680"
+    },
+    {
+      "file": "assets/equipment_1460811.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1460811,
+      "name": "琉璃卷云",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "23d492ee554e84c60e9318ef3ac17f46e03120fd64df2cbff65a646a323893b5"
+    },
+    {
+      "file": "assets/equipment_1461411.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1461411,
+      "name": "雷羽疾歌",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "f42e73074af7548aecbfb680bb3b79209d2452491f4c97139c2dc17727312839"
+    },
+    {
+      "file": "assets/equipment_1461511.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1461511,
+      "name": "冰河骤断",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "12138166972320095c421ce9625ea350d63b6e036d207fde21d9a35b28e5af10"
+    },
+    {
+      "file": "assets/equipment_1461611.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1461611,
+      "name": "绿野风吟",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "da945a07bcbdde850f3968160a0310d2edf2028d0ae9348e2ac21f18941a6701"
+    },
+    {
+      "file": "assets/equipment_1462211.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1462211,
+      "name": "晨星将升",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "7f034de52795b6841f60c1ed744f44ac2bdfbf82ad8916b9b8cd34310c6daa2d"
+    },
+    {
+      "file": "assets/equipment_1462311.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1462311,
+      "name": "散月之华",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "c688596096b5f065249fc8ff9f45a660b624245e8bb10eb3e4ac6e3d33d0701b"
+    },
+    {
+      "file": "assets/equipment_1462411.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1462411,
+      "name": "灼热的长路",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "6f8890bc653719cc53975b3969203c1604969a18cd1f1206c112074b9c1b3db0"
+    },
+    {
+      "file": "assets/equipment_1463011.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1463011,
+      "name": "山骨",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "1631a7f61a70e7a0d059b47d1c1ebe466c73d46dda12fb05fc44006c6fa971b2"
+    },
+    {
+      "file": "assets/equipment_1463111.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1463111,
+      "name": "宵时见月",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "3ec9dc3abeb1f782f2e0bfac73f7540990a7579e5ec4ae3c9acc47c5578fa06c"
+    },
+    {
+      "file": "assets/equipment_1463211.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1463211,
+      "name": "震霆击日",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "32c35bc4f69cc8efd3143cb4e3b5ab6091c1dbbc486eaf74a94687ab2c248cf4"
+    },
+    {
+      "file": "assets/equipment_1463811.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1463811,
+      "name": "乘风长行",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "57869251835a4001bbd708d96f403c3e2aad3f2705c5ce99f4deee4380d5584a"
+    },
+    {
+      "file": "assets/equipment_1463911.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1463911,
+      "name": "惊霆的判罚",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "fb6742a0f8a0f2abb0e1e6ace296548424629ca4b3b5980b629a063fcdfab6a4"
+    },
+    {
+      "file": "assets/equipment_1464011.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1464011,
+      "name": "冥夜摧心",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "ccb7750e7fc64749008b7dec13ac58c71dda43c4a13cfc0c5fe10078a4ee3f15"
+    },
+    {
+      "file": "assets/equipment_1464611.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1464611,
+      "name": "沉溺之崖",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "d6b5e0e7e993972bd4e83a04c78b481ab1c54c44c312da1427d21c4ad0a84437"
+    },
+    {
+      "file": "assets/equipment_1464711.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1464711,
+      "name": "寒日照",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "70e5fbe59a8e3894a52cc23cc018613f917b4b90529149e2d8d16fb31ab93b36"
+    },
+    {
+      "file": "assets/equipment_1464811.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1464811,
+      "name": "赤痕余烬",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "c420705ea3387514b3460a0e49aaad3bcde948af07e3dff91ba0c1a45801a3d1"
+    },
+    {
+      "file": "assets/equipment_1465511.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1465511,
+      "name": "碎雪之晶",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "c70a6f0118472ec3c009584af8ecc4e7dabc5bfa4dd8a51d392e422d0e49c602"
+    },
+    {
+      "file": "assets/equipment_1465611.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1465611,
+      "name": "炽天穹",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "8906f1692cb29d0d5d925f0c7aeef8e4148d74a04b35f580acb9d9ac6b1ae9a9"
+    },
+    {
+      "file": "assets/equipment_1465711.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1465711,
+      "name": "光之祷告",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "3a9cc47d459d69f32f67287a9605ec62960f09829b4322402986d1845dbf63f5"
+    },
+    {
+      "file": "assets/equipment_1465811.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1465811,
+      "name": "林间祈语",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "ae1a08c18802fd4f1c02921108825b705f2f8c29fe27f7971577258bbeba66f7"
+    },
+    {
+      "file": "assets/equipment_1466411.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1466411,
+      "name": "涟漪不息",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "b52a8d43c489af4490a2015233140a8383a9ec66627795b3d689af88feac8062"
+    },
+    {
+      "file": "assets/equipment_1466511.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1466511,
+      "name": "青藤礼赞",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "5be210515d11783d2e6c5146855019c55fb5a1d74ec9ab8da68d0fca772493f7"
+    },
+    {
+      "file": "assets/equipment_1466611.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1466611,
+      "name": "圣辉恩祝",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "6542c7995b5bbb0626a89337655781e0a1f7b1dd7875e5a37947d220ff063485"
+    },
+    {
+      "file": "assets/equipment_1467111.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1467111,
+      "name": "青之生",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "e2ecc3283fc0616f790f3d5869abdc2782c21f2224e78a59f02daf6620d65fcf"
+    },
+    {
+      "file": "assets/equipment_1467211.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1467211,
+      "name": "星河回澜",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "f2fbe99afae5619afd7389d7b3e2c7f23e8d0e8bc1f7d104171d85f94e67356e"
+    },
+    {
+      "file": "assets/equipment_1467711.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1467711,
+      "name": "巨浪击天",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "a052a68778ffe568fd29bffcaa99bf0facf2e0b007bbf40a271041ecee1bb966"
+    },
+    {
+      "file": "assets/equipment_1467811.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1467811,
+      "name": "磐途遗痕",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "2ee674c2384b7cfa06d999082378503ea8de444fde367a6211604edb63f15669"
+    },
+    {
+      "file": "assets/equipment_1469511.png",
+      "category": "game-derived-image",
+      "recordType": "equipment",
+      "recordId": 1469511,
+      "name": "英勇守望",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "3403586"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "065a18b054dbac7b9fc5215711d29e6d47d57ce489f9295134f55c52dc1c7819"
+    }
+  ]
+}
