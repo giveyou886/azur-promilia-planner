@@ -9,7 +9,7 @@
 如果维护者已经启用 GitHub Pages，也可通过其公布的网站地址使用。项目站点地址通常采用以下形式，括号内内容需要替换为实际账号和仓库名称；这里不是已经发布的地址：
 
 ```text
-https://<OWNER>.github.io/<REPOSITORY>/
+https://giveyou886.github.io/azur-promilia-planner/
 ```
 
 从 GitHub 获取源码时，可选择仓库的 **Code → Download ZIP**，解压后打开其中的 `index.html`。Release 页面若另有名称含 `offline` 的 ZIP，它是面向直接使用的离线包；名称含 `source` 的附件及 GitHub 自动提供的 **Source code** 是源码归档。
