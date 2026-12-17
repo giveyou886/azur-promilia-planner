@@ -45,9 +45,14 @@ test('发布数据的角色、金装、来源和配方引用完整', () => {
   const characters = idsFor(data.characters, 'Character');
   const equipment = idsFor(data.equipment, 'Equipment');
   const sources = idsFor(data.sources, 'Source');
-  assert.equal(characters.size, 23);
+  assert.equal(characters.size, 24);
   assert.equal(equipment.size, 96);
   assert.equal(sources.size, 34);
+  const chiyo = characters.get(104001);
+  assert.equal(chiyo.name, '源千代');
+  if (data.meta.imageCount) assert.equal(chiyo.icon, 'assets/character_104001.png');
+  assert.deepEqual(chiyo.presets.system[0].slots, {1: 1468011, 2: 1461711, 3: 1461811, 4: 1462011, 5: 1462311});
+  assert.equal(require('../package.json').version, data.meta.appVersion);
   const recipes = new Map();
   const materials = new Map();
   for (const character of characters.values()) {
@@ -91,6 +96,88 @@ test('发布数据的角色、金装、来源和配方引用完整', () => {
   assert.deepEqual(new Set(normal.flatMap(source => source.equipmentIds)), new Set(equipment.keys()));
 });
 
+test('源千代默认系统推荐，三个理论场景独立保存并可恢复', () => {
+  const chiyo = data.characters.find(c => c.id === 104001);
+  const state = planner.emptyState();
+  planner.addCharacter(state, chiyo);
+  const row = state.roster[0];
+  assert.equal(row.preset, chiyo.presets.system[0].id);
+  assert.deepEqual(row.slots, chiyo.presets.system[0].slots);
+  assert.deepEqual(chiyo.presets.theory.map(p => [p.id, ...Object.values(p.slots)]), [
+    ['theory-104001-full', 1468011, 1461711, 1461811, 1462011, 1462311],
+    ['theory-104001-first', 1468011, 1462511, 1462611, 1462011, 1464011],
+    ['theory-104001-no-lulu', 1468011, 1462511, 1462611, 1462011, 1462311],
+  ]);
+  for (const preset of chiyo.presets.theory) {
+    row.preset = preset.id;
+    row.slots = {...preset.slots};
+    assert.deepEqual(planner.normalizeState(JSON.parse(JSON.stringify(state)), data).state, state);
+    assert.equal(planner.plan(state, data).total, 5);
+  }
+});
+
+test('四类入口互斥且覆盖所有来源，16 种开关组合都尊重单独排除', () => {
+  const keys = ['daily','emergency','crisis5','crisis6'];
+  const groups = keys.map(key => data.sources.filter(s => planner.sourceCategory(s) === key));
+  assert.deepEqual(groups.map(g => g.length), [10,4,10,10]);
+  assert.equal(new Set(groups.flat()).size, data.sources.length);
+  assert.deepEqual(groups.map(g => new Set(g.flatMap(s=>s.equipmentIds)).size), [96,76,76,76]);
+  assert.deepEqual(groups[1].map(s => s.dungeonName).sort(), ['其实是我先惹的','拿它们热身','锤子啊！！！','已确认目标'].sort());
+  assert.deepEqual(groups[1].map(s => s.difficulty).sort(), [5,5,6,6]);
+  assert(groups[2].every(s => s.difficulty === 5 && s.costs[0].id === 411));
+  assert(groups[3].every(s => s.difficulty === 6 && s.costs[0].id === 411));
+  for (let mask = 0; mask < 16; mask++) {
+    const state = planner.emptyState();
+    data.characters.forEach(c => planner.addCharacter(state, c));
+    state.enabledCategories = keys.filter((key, i) => mask & (1 << i));
+    state.excludedSources = groups.map(g => g[0].id);
+    const expected = new Set(groups.flatMap((group,i) => mask & (1 << i) ? group.slice(1) : []));
+    assert.deepEqual(new Set(planner.eligibleSources(state,data)), expected);
+    const result = planner.plan(state, data);
+    const missing = new Set(result.needs.filter(n => n.missing).map(n => n.gearId));
+    const matches = [...expected].filter(source => source.equipmentIds.some(id => missing.has(id)));
+    assert.equal(result.availableCount, expected.size);
+    assert.equal(result.routes.length, matches.length);
+    assert.deepEqual(new Set(result.routes.map(r => r.source)), new Set(matches));
+    for (const {source, targets} of result.routes) {
+      assert.deepEqual(targets.map(n => n.gearId), source.equipmentIds.filter(id => missing.has(id)));
+    }
+    const covered = new Set([...expected].flatMap(s => s.equipmentIds));
+    assert.deepEqual(result.unresolved, result.needs.filter(n => !covered.has(n.gearId)));
+  }
+});
+
+test('小玉和末音同时勾选日常与危机Ⅵ时列出 12 个副本，总缺口仍为 10 份', () => {
+  const state = planner.emptyState();
+  for (const id of [101010, 109001]) planner.addCharacter(state, data.characters.find(c => c.id === id));
+  state.enabledCategories = ['daily', 'crisis6'];
+  const plan = planner.plan(state, data);
+  assert.equal(plan.total, 10);
+  assert.equal(plan.missing, 10);
+  assert.equal(plan.unresolved.length, 0);
+  assert.equal(plan.routes.length, 12);
+  const byCategory = (p, key) => p.routes.filter(r => planner.sourceCategory(r.source) === key);
+  const distinctGear = routes => new Set(routes.flatMap(r => r.targets.map(n => n.gearId)));
+  const daily = byCategory(plan, 'daily'), crisis = byCategory(plan, 'crisis6');
+  assert.equal(daily.length, 6);
+  assert.equal(crisis.length, 6);
+  assert.equal(distinctGear(daily).size, 10);
+  assert.equal(distinctGear(crisis).size, 6);
+  const weapon = 1468611;
+  const weaponSources = plan.routes.filter(r => r.targets.some(t => t.gearId === weapon));
+  assert.deepEqual(weaponSources.map(r => r.source.dungeonName), ['长风之护', '拿蝶练手']);
+  state.owned[weapon] = 1;
+  const after = planner.plan(state, data);
+  assert.equal(after.missing, 9);
+  assert.equal(after.routes.length, 10);
+  assert(!distinctGear(after.routes).has(weapon));
+  state.excludedSources = crisis.map(r => r.source.id);
+  const excluded = planner.plan(state, data);
+  assert.equal(byCategory(excluded, 'crisis6').length, 0);
+  assert.equal(excluded.routes.length, 5);
+  assert.equal(excluded.missing, 9);
+});
+
 test('旧难度4方案可在发布数据恢复，剔除已删除入口后仍保留全部个人进度', () => {
   const legacy = planner.emptyState();
   for (const id of [101010, 109001]) planner.addCharacter(legacy, data.characters.find(c => c.id === id));
@@ -102,6 +189,7 @@ test('旧难度4方案可在发布数据恢复，剔除已删除入口后仍保�
   legacy.maxDifficulty = 4;
   legacy.objective = 'priority';
   legacy.includeCrisis = true;
+  delete legacy.enabledCategories;
   const validSource = data.sources.find(source => source.kind === 'dungeon' && source.difficulty === 5);
   const removedSource = 'dungeon:32053:10-3-40';
   assert(!data.sources.some(source => source.id === removedSource), 'The legacy difficulty 4 entry must not ship');
@@ -112,7 +200,7 @@ test('旧难度4方案可在发布数据恢复，剔除已删除入口后仍保�
   assert.deepEqual(state.owned, legacy.owned);
   assert.deepEqual(state.craftAttempts, legacy.craftAttempts);
   assert.equal(state.objective, legacy.objective);
-  assert.equal(state.includeCrisis, legacy.includeCrisis);
+  assert.deepEqual(state.enabledCategories, Object.keys(planner.SOURCE_CATEGORIES));
   assert.deepEqual(state.excludedSources, [validSource.id]);
   const result = planner.plan(state, data);
   assert.equal(result.total, 9);
@@ -136,6 +224,8 @@ test('逐文件素材清单与实际截图一致，游戏素材不被标为原�
   assert.equal(assets.size, manifest.assets.length);
   const records = [...data.characters, ...data.equipment].filter(item => item.icon);
   assert.deepEqual(new Set(assets.keys()), new Set(records.map(item => item.icon)));
+  assert.deepEqual(data.meta.imageResourceVersions,
+    [...new Set(manifest.assets.map(asset => asset.source.resourceVersion))].sort());
   for (const item of records) {
     const asset = assets.get(item.icon);
     assert.equal(asset.recordId, item.id);
@@ -143,7 +233,8 @@ test('逐文件素材清单与实际截图一致，游戏素材不被标为原�
     assert.equal(asset.projectOriginal, false);
     assert.equal(asset.projectCodeLicenseApplies, false);
     assert.equal(asset.category, 'game-derived-image');
-    assert.equal(asset.source.resourceVersion, data.meta.resourceVersion);
+    assert.match(asset.source.resourceVersion, /^\d+$/);
+    assert(data.meta.imageResourceVersions.includes(asset.source.resourceVersion));
     assert(asset.modifications.length > 0 && asset.rightsHolder && asset.permissionStatus);
     const bytes = fs.readFileSync(localFile(asset.file));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), asset.sha256);

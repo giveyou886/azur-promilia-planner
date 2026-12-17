@@ -208,6 +208,9 @@ const planExpression = `(() => {
   const stored = ${storedStateExpression};
   return stored ? GoldPlanner.plan(stored.state, JSON.parse(document.getElementById('planner-data').textContent)) : null;
 })()`;
+const sourceCategories = ['daily', 'emergency', 'crisis5', 'crisis6'];
+const checkedCategories = "Array.from(document.querySelectorAll('input[data-source-category]:checked'), el => el.dataset.sourceCategory)";
+const visibleSourceIds = "Array.from(document.querySelectorAll('input[data-source-enabled]')).filter(el => el.getClientRects().length).map(el => el.dataset.sourceEnabled)";
 
 async function record(name, test) {
   const detail = await test();
@@ -223,6 +226,25 @@ async function screenshot(filename) {
   const result = await page.call('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true, fromSurface: true,
     clip: {x: 0, y: 0, width: Math.ceil(size.width), height: Math.ceil(size.height), scale: 1}});
   fs.writeFileSync(path.join(reportDir, filename), Buffer.from(result.data, 'base64'));
+}
+
+async function pickerScreenshot(filename) {
+  assert(await evaluate("(() => { const picker = document.getElementById('picker'); return picker.open && picker.scrollWidth <= picker.clientWidth + 1; })()"), 'Picker must fit horizontally');
+  const {data} = await page.call('Page.captureScreenshot', {format: 'png'});
+  fs.writeFileSync(path.join(reportDir, filename), Buffer.from(data, 'base64'));
+}
+
+async function planningScreenshot(filename, endSelector = '.planning-controls') {
+  const clip = await evaluate(`(() => {
+    window.scrollTo(0, 0);
+    const start = document.querySelector('.planning-controls').getBoundingClientRect();
+    const end = document.querySelector(${JSON.stringify(endSelector)}).getBoundingClientRect();
+    // Chrome hides the scrollbar when capturing beyond the viewport.
+    const gutter = window.innerWidth - document.documentElement.clientWidth;
+    return {x: start.left - 12, y: start.top - 12, width: start.width + gutter + 24, height: end.bottom - start.top + 24, scale: 1};
+  })()`);
+  const {data} = await page.call('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true, clip});
+  fs.writeFileSync(path.join(reportDir, filename), Buffer.from(data, 'base64'));
 }
 
 async function inspectImages() {
@@ -280,7 +302,10 @@ async function main() {
   });
   browser = new CDP(debuggerUrl);
   await browser.ready;
-  await browser.call('Browser.setDownloadBehavior', {behavior: 'allow', downloadPath: reportDir, eventsEnabled: true});
+  // Keep all simulated user files inside this run's disposable browser profile.
+  const exchangeDir = path.join(profile, 'test-files');
+  fs.mkdirSync(exchangeDir);
+  await browser.call('Browser.setDownloadBehavior', {behavior: 'allow', downloadPath: exchangeDir, eventsEnabled: true});
   const {targetId} = await browser.call('Target.createTarget', {url: 'about:blank'});
   const debugPort = new URL(debuggerUrl).port;
   const targets = await fetch(`http://127.0.0.1:${debugPort}/json/list`).then(r => r.json());
@@ -308,8 +333,9 @@ async function main() {
     assert.deepEqual(jsErrors, []);
     assert.equal(await evaluate('location.protocol'), new URL(pageUrl).protocol);
     const visibleText = await evaluate('document.body.innerText');
-    assert(!visibleText.includes('3403586'), 'The distribution page must not display the internal data version badge');
-    assert(!visibleText.includes('2026-12-08'), 'The distribution page must not display the internal data date badge');
+    const meta = await evaluate("JSON.parse(document.getElementById('planner-data').textContent).meta");
+    assert(!visibleText.includes(meta.resourceVersion), 'The distribution page must not display the internal data version badge');
+    assert(!visibleText.includes(meta.dataDate), 'The distribution page must not display the internal data date badge');
     return {title: await evaluate('document.title')};
   });
   await record('example creates two characters and ten equipment demands', async () => {
@@ -334,10 +360,163 @@ async function main() {
     assert.equal(await evaluate("document.querySelectorAll('[data-source-enabled]').length"), 34);
     assert.equal(await evaluate("/难度\\s*4|Ⅳ/.test(document.querySelector('#picker-content').textContent)"), false);
     await mouseClick('#close-picker');
-    await mouseClick('[data-action="gear-info"]');
+    await mouseClick('article.route [data-action="gear-info"][data-gear="1468611"]');
     assert.equal(await evaluate("/难度\\s*4|Ⅳ/.test(document.querySelector('#picker-content').textContent)"), false);
+    const tags = await evaluate("Array.from(document.querySelectorAll('#picker-content .source-tag'), tag => tag.innerText.trim())");
+    for (const label of ['日常委托', '突发危机讨伐', '危机讨伐']) assert(tags.some(tag => tag.startsWith(label)), label);
+    assert.equal(await evaluate("document.querySelectorAll('.gear-source-list .source-choice').length"), tags.length);
+    assert(await evaluate("document.querySelector('.gear-source-list').textContent.includes('已纳入')"));
+    await pickerScreenshot('gear-sources-desktop.png');
     await mouseClick('#close-picker');
     return {sources: data.sources.length, normal: normal.length, normalDifficulty: 5};
+  });
+  await record('source categories independently control routes and picker filters only narrow the list', async () => {
+    const {sources} = await evaluate("JSON.parse(document.getElementById('planner-data').textContent)");
+    const groups = {
+      daily: sources.filter(s => s.kind === 'dungeon'),
+      emergency: sources.filter(s => s.costs.some(c => c.id === 412)),
+      crisis5: sources.filter(s => s.difficulty === 5 && s.costs.some(c => c.id === 411)),
+      crisis6: sources.filter(s => s.difficulty === 6 && s.costs.some(c => c.id === 411)),
+      all: sources,
+    };
+    const toggle = key => mouseClick(`input[data-source-category="${key}"]`);
+    const filter = key => mouseClick(`[data-source-filter="${key}"]`);
+    assert.deepEqual(await evaluate(checkedCategories), ['daily']);
+    for (const key of sourceCategories) {
+      if (key !== 'daily') await toggle(key);
+      assert.deepEqual((await evaluate(storedStateExpression)).state.enabledCategories, [key]);
+      const routes = await evaluate("Array.from(document.querySelectorAll('article.route'), r => ({...r.dataset, tag: r.querySelector('.source-tag')?.innerText}))");
+      assert(routes.length && routes.every(r => r.category === key && r.tag && groups[key].some(s => s.id === r.source)), key);
+      await toggle(key);
+      assert.deepEqual((await evaluate(storedStateExpression)).state.enabledCategories, []);
+      assert.equal(await evaluate("document.querySelectorAll('article.route').length"), 0);
+    }
+    await toggle('emergency');
+    await toggle('daily');
+    await page.call('Page.reload', {ignoreCache: true});
+    await waitFor("document.readyState === 'complete' && !!document.querySelector('input[data-source-category]')", 'category switches restored');
+    assert.deepEqual(await evaluate(checkedCategories), ['daily', 'emergency']);
+    const before = (await evaluate(storedStateExpression)).state;
+    assert.deepEqual(before.enabledCategories, ['daily', 'emergency']);
+    await planningScreenshot('planning-controls.png');
+    await mouseClick('#sources-button');
+    await pickerScreenshot('sources-desktop.png');
+    for (const key of [...sourceCategories, 'all']) {
+      await filter(key);
+      const visible = await evaluate(visibleSourceIds);
+      assert.deepEqual(visible.sort(), groups[key].map(s => s.id).sort(), key);
+    }
+    assert.deepEqual((await evaluate(storedStateExpression)).state, before);
+    const excluded = (await evaluate(planExpression)).routes.find(r => groups.emergency.some(s => s.id === r.source.id)).source.id;
+    const checkbox = `input[data-source-enabled="${excluded}"]`;
+    await filter('emergency');
+    await mouseClick(checkbox);
+    await filter('daily');
+    await filter('emergency');
+    assert.equal(await evaluate(`document.querySelector('${checkbox}').checked`), false);
+    assert.deepEqual((await evaluate(storedStateExpression)).state, {...before, excludedSources: [excluded]});
+    assert(!(await evaluate(planExpression)).routes.some(r => r.source.id === excluded));
+    await mouseClick('[data-action="reset-sources"]');
+    assert.deepEqual((await evaluate(storedStateExpression)).state, before);
+    await mouseClick('#close-picker');
+    await toggle('emergency');
+  });
+  await record('daily and crisis VI show every matching dungeon card while sharing the same deficit', async () => {
+    const before = (await evaluate(storedStateExpression)).state;
+    const toggle = 'input[data-source-category="crisis6"]';
+    const sourceId = 'dungeon:35774:10-411-1';
+    const crisis = 'article.route[data-category="crisis6"]';
+    const card = `${crisis}[data-source="${sourceId}"]`;
+    const weapon = '[data-action="gear-info"][data-gear="1468611"]';
+    await mouseClick(toggle);
+    assert.deepEqual(await evaluate(checkedCategories), ['daily', 'crisis6']);
+    const plan = await evaluate(planExpression);
+    assert.equal(plan.missing, 10);
+    assert.equal(plan.routes.length, 12);
+    assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#stats .stat strong'), el => el.textContent)"), ['2', '10', '10', '12']);
+    assert.equal(await evaluate("document.getElementById('route-count').textContent"), '12');
+    assert.equal(await evaluate("!!document.querySelector('.source-coverage')"), false);
+    assert.doesNotMatch(await evaluate("document.body.innerText"), /主刷|各类可刷副本/);
+    const targets = plan.needs.map(n => n.gearId);
+    const cards = await evaluate(`Array.from(document.querySelectorAll('article.route'), row => ({
+      category: row.dataset.category, id: row.dataset.source,
+      gear: Array.from(row.querySelectorAll('[data-action="gear-info"][data-gear]'), el => Number(el.dataset.gear))
+    }))`);
+    assert.equal(cards.length, 12);
+    const sources = await evaluate("JSON.parse(document.getElementById('planner-data').textContent).sources");
+    for (const category of ['daily', 'crisis6']) {
+      const rows = cards.filter(c => c.category === category);
+      const pool = sources.filter(s => category === 'daily' ? s.kind === 'dungeon' : s.difficulty === 6 && s.costs.some(c => c.id === 411));
+      const matches = pool.map(s => ({id: s.id, gear: s.equipmentIds.filter(id => targets.includes(id)).sort()})).filter(row => row.gear.length);
+      assert.equal(rows.length, 6);
+      assert.deepEqual(rows.map(r => r.id).sort(), matches.map(r => r.id).sort());
+      for (const row of rows) assert.deepEqual(row.gear.sort(), matches.find(m => m.id === row.id).gear);
+    }
+    assert.match(await evaluate(`document.querySelector('${card}').innerText`), /拿蝶练手/);
+    assert.match(await evaluate(`document.querySelector('${card} ${weapon}').innerText`), /云啸风吟/);
+    assert.equal(await evaluate(`document.querySelectorAll('article.route ${weapon}').length`), 2);
+    await inspectImages();
+    await planningScreenshot('matching-routes-desktop.png', crisis);
+    await page.call('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 1, mobile: true});
+    assert(await evaluate(`document.documentElement.scrollWidth <= 391 &&
+      Array.from(document.querySelectorAll('article.route')).every(el =>
+        el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= 391)`), 'Dungeon cards must fit a 390px viewport');
+    await planningScreenshot('matching-routes-mobile.png', crisis);
+    await mouseClick(`${card} ${weapon}`);
+    assert.equal(await evaluate("document.querySelector('#picker[open] #picker-title').innerText"), '云啸风吟');
+    assert.equal(await evaluate("Array.from(document.querySelectorAll('.gear-source-list .source-choice')).filter(el => el.innerText.includes('已纳入')).length"), 2);
+    await mouseClick('#close-picker');
+    await page.call('Emulation.setDeviceMetricsOverride', {width: 1440, height: 1100, deviceScaleFactor: 1, mobile: false});
+
+    await mouseClick('#sources-button');
+    await mouseClick('[data-source-filter="crisis6"]');
+    await mouseClick(`input[data-source-enabled="${sourceId}"]`);
+    await mouseClick('#close-picker');
+    assert.equal(await evaluate(`!!document.querySelector('${card}')`), false);
+    assert.equal(await evaluate(`document.querySelectorAll('${crisis}').length`), 5);
+    assert.equal(await evaluate(`document.querySelectorAll('article.route ${weapon}').length`), 1);
+    assert.equal(await evaluate("document.getElementById('route-count').textContent"), '11');
+    assert.equal((await evaluate(planExpression)).missing, 10);
+    await mouseClick('#sources-button');
+    await mouseClick('[data-action="reset-sources"]');
+    await mouseClick('#close-picker');
+    assert(await evaluate(`!!document.querySelector('${card}')`));
+
+    await mouseClick('[data-tab="inventory"]');
+    const inventory = '[data-inventory-source="1468611"]';
+    assert.equal(await evaluate(`document.querySelectorAll('${inventory} .source-tag').length`), 2);
+    const names = await evaluate(`document.querySelector('${inventory}').textContent`);
+    assert.match(names, /长风之护/);
+    assert.match(names, /拿蝶练手/);
+    await mouseClick('[data-action="add-owned"][data-gear="1468611"]');
+    await mouseClick('[data-tab="routes"]');
+    assert.equal(await evaluate(`document.querySelectorAll('article.route ${weapon}').length`), 0);
+    assert.equal(await evaluate("document.getElementById('route-count').textContent"), '10');
+    assert.equal((await evaluate(planExpression)).missing, 9);
+    await mouseClick('[data-tab="inventory"]');
+    await typeNumber('input[data-owned="1468611"]', 0);
+    await pressTab();
+    await page.call('Page.reload', {ignoreCache: true});
+    await waitFor("document.readyState === 'complete' && document.querySelectorAll('article.route').length === 12", 'both weapon routes restored');
+    await mouseClick(toggle);
+    assert.equal(await evaluate(`!!document.querySelector('${crisis}')`), false);
+    assert.equal(await evaluate("document.getElementById('route-count').textContent"), '6');
+    assert.deepEqual((await evaluate(storedStateExpression)).state, before);
+    return {daily: 6, crisis6: 6, routes: 12, missing: plan.missing};
+  });
+  await record('equipment search matches acquisition categories and individual dungeons', async () => {
+    const {equipment, sources} = await evaluate("JSON.parse(document.getElementById('planner-data').textContent)");
+    for (const term of ['突发危机讨伐', '拿蝶练手']) {
+      const matches = sources.filter(s => term === '突发危机讨伐' ? s.costs.some(c => c.id === 412) : s.dungeonName === term);
+      const weapons = equipment.filter(g => g.slot === 1 && matches.some(s => s.equipmentIds.includes(g.id)));
+      assert(weapons.length);
+      await click('[data-action="custom"]');
+      await mouseClick('#picker-search');
+      await page.call('Input.insertText', {text: term});
+      const results = await evaluate(`Array.from(document.querySelectorAll('[data-action="choose-gear"]'), b => Number(b.dataset.gear))`);
+      assert.deepEqual(results.sort(), weapons.map(g => g.id).sort());
+      await mouseClick('#close-picker');
+    }
   });
   await record('desktop images load', inspectImages);
   await record('all packaged character and equipment images load', inspectAllPackagedImages);
@@ -348,6 +527,41 @@ async function main() {
     const state = (await evaluate(storedStateExpression)).state;
     assert(state.roster.some(r => r.preset.startsWith('theory')), 'Theory preset must be persisted');
     assert.equal((await evaluate(planExpression)).total, 10);
+  });
+  await record('源千代 portrait appears in the picker and roster, and theory presets apply all five slots', async () => {
+    const before = (await evaluate(storedStateExpression)).state;
+    const {presets, icon} = await evaluate("JSON.parse(document.getElementById('planner-data').textContent).characters.find(c => c.id === 104001)");
+    const checkPortrait = async selector => {
+      if (!icon) return; // Text-only distributions omit all images.
+      const img = `document.querySelector('${selector} img.portrait')`;
+      await waitFor(`${img}?.naturalWidth === 160 && ${img}.naturalHeight === 160`, '源千代 portrait loads');
+      assert.equal(await evaluate(`${img}.getAttribute('src')`), icon);
+      assert.equal(await evaluate(`${img}.alt`), '源千代');
+    };
+    const chiyo = async () => (await evaluate(storedStateExpression)).state.roster.find(r => r.charId === 104001);
+    await mouseClick('#add-character');
+    await mouseClick('#picker-search');
+    await page.call('Input.insertText', {text: '源千代'});
+    await checkPortrait('[data-action="choose-character"][data-char="104001"]');
+    await mouseClick('[data-action="choose-character"][data-char="104001"]');
+    await mouseClick('#close-picker');
+    await checkPortrait('[data-character="104001"] summary');
+    assert.equal((await chiyo()).preset, presets.system[0].id);
+    await mouseClick('[data-action="preset"][data-char="104001"][data-kind="theory"]');
+    assert.equal(await evaluate("document.getElementById('picker').open"), true);
+    const choices = await evaluate(`Array.from(document.querySelectorAll('[data-action="apply-theory"]:enabled'), b => b.dataset.preset)`);
+    assert.equal(choices.length, 3);
+    assert.deepEqual(choices, presets.theory.map(p => p.id));
+    await inspectImages();
+    await pickerScreenshot('theory-desktop.png');
+    await mouseClick('[data-action="apply-theory"][data-preset="theory-104001-first"]');
+    assert.equal(await evaluate("document.getElementById('picker').open"), false);
+    const selected = await chiyo();
+    assert.equal(selected.preset, 'theory-104001-first');
+    assert.deepEqual(selected.slots, presets.theory.find(p => p.id === selected.preset).slots);
+    assert(await evaluate(`document.querySelector('[data-character="104001"] summary').innerText.includes('首轮星决')`));
+    await mouseClick('[data-action="remove"][data-char="104001"]');
+    assert.deepEqual((await evaluate(storedStateExpression)).state, before);
   });
   await record('custom equipment mode works', async () => {
     const before = (await evaluate(storedStateExpression)).state;
@@ -374,6 +588,7 @@ async function main() {
   await record('inventory reduces the shared equipment deficit', async () => {
     await mouseClick('[data-tab="inventory"]');
     await waitFor("!!document.querySelector('input[data-owned]')", 'inventory editor');
+    assert(await evaluate("Array.from(document.querySelectorAll('[data-inventory-source]')).every(row => row.querySelector('.source-tag')?.textContent === '日常委托')"));
     await typeNumber('input[data-owned]', 1);
     await mouseClick('[data-tab="routes"]');
     assert.equal(await evaluate("document.querySelector('[data-tab=\"routes\"]').getAttribute('aria-selected')"), 'true', 'Native blur must not swallow the following tab click');
@@ -409,7 +624,7 @@ async function main() {
     await click('[data-tab="routes"]');
     const plan = await evaluate(planExpression);
     const sourceId = plan.routes[0].source.id;
-    await mouseClick(`[data-action="exclude-source"][data-source="${sourceId}"]`);
+    await mouseClick(`article.route [data-action="exclude-source"][data-source="${sourceId}"]`);
     const stored = await evaluate(storedStateExpression);
     assert(stored.state.excludedSources.includes(sourceId));
     assert(!(await evaluate(planExpression)).routes.some(r => r.source.id === sourceId));
@@ -443,10 +658,8 @@ async function main() {
     return {recipeId, checkedMaterials: queue.materials.length};
   });
   await record('JSON and text export download usable files', async () => {
-    const jsonPath = path.join(reportDir, '金装规划方案.json');
-    const textPath = path.join(reportDir, '金装获取清单.txt');
-    // Remove only the two named outputs created by this validator on earlier runs.
-    for (const filename of [jsonPath, textPath]) if (fs.existsSync(filename)) fs.unlinkSync(filename);
+    const jsonPath = path.join(exchangeDir, '金装规划方案.json');
+    const textPath = path.join(exchangeDir, '金装获取清单.txt');
     await mouseClick('#export-button');
     await mouseClick('#export-plan');
     const deadline = Date.now() + 10000;
@@ -458,14 +671,22 @@ async function main() {
     const {exportedAt, ...exportedState} = exported;
     assert(exportedAt);
     assert.deepEqual(exportedState, saved);
-    assert(fs.readFileSync(textPath, 'utf8').includes('主刷顺序'));
+    const text = fs.readFileSync(textPath, 'utf8');
+    assert(text.includes('可刷副本'));
+    assert.doesNotMatch(text, /主刷|各类可刷副本|【日常委托】/);
+    const routes = (await evaluate(planExpression)).routes;
+    const entries = text.split(/\r?\n/).filter(line => /^\d+\. /.test(line));
+    assert.equal(entries.length, routes.length);
+    for (const [i, {source, characterIds}] of routes.entries()) {
+      assert.equal(entries[i], `${i+1}. 日常委托：${source.dungeonName} Ⅴ / 40 体力每次 / 覆盖${characterIds.length}人`);
+    }
   });
   await record('valid JSON import restores a plan and invalid import preserves it', async () => {
     const before = (await evaluate(storedStateExpression)).state;
     const imported = structuredClone(before);
     imported.objective = before.objective === 'coverage' ? 'priority' : 'coverage';
-    const validPath = path.join(reportDir, 'import-valid.json');
-    const invalidPath = path.join(reportDir, 'import-invalid.json');
+    const validPath = path.join(exchangeDir, 'import-valid.json');
+    const invalidPath = path.join(exchangeDir, 'import-invalid.json');
     fs.writeFileSync(validPath, JSON.stringify(imported));
     fs.writeFileSync(invalidPath, '{"version": 999, "roster": []}');
     await importFile(validPath);
@@ -479,29 +700,37 @@ async function main() {
     await importFile(validPath);
     await waitFor(`(${storedStateExpression}).state.objective === ${JSON.stringify(before.objective)}`, 'original plan reimported');
   });
-  await record('legacy difficulty IV plans migrate on refresh and JSON import without losing user data', async () => {
+  await record('legacy difficulty and crisis settings migrate on refresh and JSON import without losing user data', async () => {
     const before = (await evaluate(storedStateExpression)).state;
     const legacy = structuredClone(before);
     const data = await evaluate("JSON.parse(document.getElementById('planner-data').textContent)");
     const recipeId = data.equipment.flatMap(gear => gear.forge)[0].id;
     const keptSource = data.sources.find(source => source.kind === 'crisis').id;
+    delete legacy.enabledCategories;
+    legacy.includeCrisis = true;
     legacy.maxDifficulty = 4;
     legacy.excludedSources = [keptSource, 'dungeon:31963:10-3-40'];
     legacy.craftAttempts[recipeId] = 2;
     const expected = structuredClone(legacy);
     delete expected.maxDifficulty;
+    delete expected.includeCrisis;
+    expected.enabledCategories = sourceCategories;
     expected.excludedSources = [keptSource];
     await evaluate(`localStorage.setItem('azur-promilia-gold-planner-v1', ${JSON.stringify(JSON.stringify(legacy))})`);
     await page.call('Page.reload', {ignoreCache: true});
     await waitFor(`document.readyState === 'complete' && (${storedStateExpression})?.state.roster.length === 2 && !Object.hasOwn((${storedStateExpression}).state, 'maxDifficulty')`, 'legacy local plan migrated');
     assert.deepEqual((await evaluate(storedStateExpression)).state, expected);
+    assert.deepEqual(await evaluate(checkedCategories), sourceCategories);
     assert((await evaluate(planExpression)).routes.length > 0, 'The retired IV cap must not suppress V routes');
     assert.equal(await evaluate("document.querySelectorAll('.route').length"), (await evaluate(planExpression)).routes.length);
-    const importPath = path.join(reportDir, 'import-valid.json');
+    const importPath = path.join(exchangeDir, 'import-valid.json');
+    legacy.includeCrisis = false;
+    expected.enabledCategories = ['daily'];
     fs.writeFileSync(importPath, JSON.stringify(legacy));
     await importFile(importPath);
     await waitFor("document.getElementById('toast').textContent.startsWith('方案导入成功')", 'legacy JSON imported');
     assert.deepEqual((await evaluate(storedStateExpression)).state, expected);
+    assert.deepEqual(await evaluate(checkedCategories), ['daily']);
     fs.writeFileSync(importPath, JSON.stringify(before));
     await importFile(importPath);
     await waitFor(`JSON.stringify((${storedStateExpression}).state) === ${JSON.stringify(JSON.stringify(before))}`, 'previous plan restored');
@@ -567,7 +796,7 @@ async function main() {
     assert.deepEqual((await evaluate(storedStateExpression)).state, emptyState);
     assert.equal((await evaluate(planExpression)).total, 0);
 
-    const exportedPath = path.join(reportDir, '金装规划方案.json');
+    const exportedPath = path.join(exchangeDir, '金装规划方案.json');
     if (fs.existsSync(exportedPath)) fs.unlinkSync(exportedPath);
     await mouseClick('#export-button');
     const deadline = Date.now() + 10000;
@@ -603,8 +832,8 @@ async function main() {
   let resetStorageKey;
   const resetForeignKey = 'planner-browser-test-unrelated-storage';
   const resetForeignValue = 'keep this unrelated entry through a planner reset';
-  const resetImportPath = path.join(reportDir, 'import-valid.json');
-  const resetBackupPath = path.join(reportDir, '金装规划方案.json');
+  const resetImportPath = path.join(exchangeDir, 'import-valid.json');
+  const resetBackupPath = path.join(exchangeDir, '金装规划方案.json');
   const storageSnapshotExpression = 'Object.fromEntries(Object.keys(localStorage).sort().map(key => [key, localStorage.getItem(key)]))';
   const assertUnrelatedStoragePreserved = async () => {
     const afterStorage = await evaluate(storageSnapshotExpression);
@@ -622,7 +851,7 @@ async function main() {
     const data = await evaluate("JSON.parse(document.getElementById('planner-data').textContent)");
     resetPrepared = structuredClone(resetOriginal);
     resetPrepared.objective = 'priority';
-    resetPrepared.includeCrisis = true;
+    resetPrepared.enabledCategories = ['emergency', 'crisis6'];
     resetPrepared.excludedSources = [data.sources.find(source => source.kind === 'dungeon').id];
     resetPrepared.owned[resetPrepared.roster[0].slots[1]] = 2;
     resetPrepared.craftAttempts = {[data.equipment.find(gear => gear.forge.length).forge[0].id]: 3};
@@ -653,7 +882,7 @@ async function main() {
     assert.equal(await evaluate("document.querySelectorAll('#roster .character').length"), 0);
     assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#stats .stat strong'), el => el.textContent)"), ['0', '0', '0', '0']);
     assert.equal(await evaluate("document.getElementById('objective').value"), 'priority');
-    assert.equal(await evaluate("document.getElementById('include-crisis').checked"), true);
+    assert.deepEqual(await evaluate(checkedCategories), resetPrepared.enabledCategories);
     await mouseClick('#sources-button');
     assert.equal(await evaluate(`document.querySelector('input[data-source-enabled="${resetPrepared.excludedSources[0]}"]').checked`), false);
     await mouseClick('#close-picker');
@@ -686,7 +915,7 @@ async function main() {
     await waitFor("document.readyState === 'complete' && !!document.querySelector('#stats .stat')", 'empty-roster clear persisted after refresh');
     assert.deepEqual((await evaluate(storedStateExpression)).state, expected);
     assert.equal(await evaluate("document.getElementById('objective').value"), 'priority');
-    assert.equal(await evaluate("document.getElementById('include-crisis').checked"), true);
+    assert.deepEqual(await evaluate(checkedCategories), resetPrepared.enabledCategories);
     await assertUnrelatedStoragePreserved();
     return {emptyRosterHandled: true, inventoryAndForgeCleared: true, settingsPreserved: true};
   });
@@ -709,12 +938,12 @@ async function main() {
     assert.deepEqual(stored.state.craftAttempts, {});
     assert.deepEqual(stored.state.excludedSources, []);
     assert.equal(stored.state.objective, 'coverage');
-    assert.equal(stored.state.includeCrisis, false);
+    assert.deepEqual(stored.state.enabledCategories, ['daily']);
     await assertUnrelatedStoragePreserved();
     assert.equal(await evaluate("document.querySelectorAll('#roster .character').length"), 0);
     assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#stats .stat strong'), el => el.textContent)"), ['0', '0', '0', '0']);
     assert.equal(await evaluate("document.getElementById('objective').value"), 'coverage');
-    assert.equal(await evaluate("document.getElementById('include-crisis').checked"), false);
+    assert.deepEqual(await evaluate(checkedCategories), ['daily']);
     await mouseClick('#sources-button');
     assert.equal(await evaluate("Array.from(document.querySelectorAll('[data-source-enabled]')).every(input => input.checked)"), true);
     await mouseClick('#close-picker');
@@ -744,7 +973,7 @@ async function main() {
     assert.deepEqual(newPlan.craftAttempts, {});
     assert.deepEqual(newPlan.excludedSources, []);
     assert.equal(newPlan.objective, 'coverage');
-    assert.equal(newPlan.includeCrisis, false);
+    assert.deepEqual(newPlan.enabledCategories, ['daily']);
     assert.equal((await evaluate(planExpression)).total, 5);
 
     await importFile(resetBackupPath);
@@ -792,6 +1021,19 @@ async function main() {
     assert(dimensions.bodyWidth <= dimensions.viewport + 1, JSON.stringify(dimensions));
     await inspectImages();
     await screenshot('mobile.png');
+    await mouseClick('#sources-button');
+    const sticky = await evaluate(`(() => {
+      const list = document.getElementById('picker-content');
+      const heading = document.getElementById('group-crisis5');
+      list.scrollTop = heading.getBoundingClientRect().top - list.getBoundingClientRect().top + 150;
+      return Math.abs(heading.getBoundingClientRect().top - list.getBoundingClientRect().top) <= 1;
+    })()`);
+    assert(sticky, 'Scrolling in the full list must keep the current category visible');
+    await mouseClick('[data-source-filter="emergency"]');
+    assert.equal((await evaluate(visibleSourceIds)).length, 4);
+    assert.equal(await evaluate("document.getElementById('picker-content').scrollTop"), 0);
+    await pickerScreenshot('sources-mobile.png');
+    await mouseClick('#close-picker');
     return dimensions;
   });
   await record('HTTP project subpath loads all images and supports empty equipment slots', async () => {
@@ -853,10 +1095,6 @@ async function main() {
     if (fs.existsSync(reportDir)) {
       fs.writeFileSync(path.join(reportDir, 'result.json'), JSON.stringify(sanitizeDiagnostics({passed: !failure, checks, jsErrors, nativeDialogs, ...(failure ? {error: String(failure.stack || failure)} : {})}), null, 2));
       fs.writeFileSync(path.join(reportDir, 'chrome-stderr.log'), sanitizeDiagnostics(chromeStderr));
-      for (const filename of ['import-valid.json', 'import-invalid.json', '金装规划方案.json', '金装获取清单.txt']) {
-        const temporaryFile = path.join(reportDir, filename);
-        if (fs.existsSync(temporaryFile)) fs.unlinkSync(temporaryFile);
-      }
     }
     if (failure) process.exitCode = 1;
     setTimeout(() => process.exit(failure ? 1 : 0), 1000).unref();

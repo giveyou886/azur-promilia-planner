@@ -119,7 +119,8 @@ test('导入数值设限且忽略未知库存、来源与锻造配方', () => {
   assert.deepEqual(state.craftAttempts, {7: 3});
   assert.deepEqual(state.excludedSources, ['shared']);
   assert.equal(Object.hasOwn(state, 'maxDifficulty'), false);
-  assert.equal(state.includeCrisis, false);
+  assert.deepEqual(state.enabledCategories, ['daily']);
+  assert(!Object.hasOwn(state, 'includeCrisis'));
   assert.equal(state.objective, 'coverage');
 });
 
@@ -157,7 +158,7 @@ test('已获得装备对应的角色不虚增来源的覆盖人数', () => {
   assert.deepEqual(result.routes[1].characterIds, [3]);
 });
 
-test('相同副本家族和相同掉落池合并非4难度，忽略旧方案的难度上限', () => {
+test('同一副本系列掉落相同时仍列出不同难度，忽略旧方案的难度上限', () => {
   const data = fixture();
   data.sources = [
     source('d5', [101, 102], {groupId: 301, difficulty: 5}),
@@ -166,9 +167,9 @@ test('相同副本家族和相同掉落池合并非4难度，忽略旧方案的�
   const original = structuredClone(data);
   const state = planner.emptyState();
   assert.equal(Object.hasOwn(state, 'maxDifficulty'), false);
-  assert.deepEqual(planner.eligibleSources(state, data).map(s => s.id), ['d6']);
+  assert.deepEqual(planner.eligibleSources(state, data).map(s => s.id), ['d5', 'd6']);
   state.maxDifficulty = 4;
-  assert.deepEqual(planner.eligibleSources(state, data).map(s => s.id), ['d6']);
+  assert.deepEqual(planner.eligibleSources(state, data).map(s => s.id), ['d5', 'd6']);
   state.excludedSources = ['d6'];
   assert.deepEqual(planner.eligibleSources(state, data).map(s => s.id), ['d5']);
   assert.deepEqual(data, original); // Sorting pools must not mutate shared data.
@@ -211,8 +212,8 @@ test('难度4来源即使能覆盖更多缺口也不参与，危机开关不能�
     source('crisis4', [102], {kind: 'crisis', difficulty: 4, stamina: null, costs: [{type: 10, id: 411, name: '凭证', count: 1}]}),
   ];
   const state = stateWith(roster(1, {1: 101, 2: 102}));
-  for (const includeCrisis of [false, true]) {
-    state.includeCrisis = includeCrisis;
+  for (const categories of [['daily'], Object.keys(planner.SOURCE_CATEGORIES)]) {
+    state.enabledCategories = categories;
     assert.deepEqual(planner.eligibleSources(state, data).map(s => s.id), ['d5']);
     const result = planner.plan(state, data);
     assert.deepEqual(result.routes.map(r => r.source.id), ['d5']);
@@ -245,7 +246,7 @@ test('旧maxDifficulty=4方案迁移保留角色、空槽、库存和队列，�
   assert.deepEqual(state.owned, legacy.owned); // Includes stock that no active role currently needs.
   assert.deepEqual(state.craftAttempts, legacy.craftAttempts);
   assert.deepEqual(state.excludedSources, ['d5-excluded']);
-  assert.equal(state.includeCrisis, true);
+  assert.deepEqual(state.enabledCategories, ['daily', 'emergency', 'crisis5', 'crisis6']);
   assert.equal(state.objective, 'priority');
   const result = planner.plan(state, data);
   assert.equal(result.characterCount, 2);
@@ -260,7 +261,24 @@ test('旧maxDifficulty=4方案迁移保留角色、空槽、库存和队列，�
   assert.deepEqual(legacy, original);
 });
 
-test('讨伐开关决定凭证来源可用性，凭证来源不会合并成免费体力来源', () => {
+test('独立分类选择覆盖旧开关，保留全关状态、去重并忽略未知项', () => {
+  const data = fixture();
+  const legacy = {version:1, roster:[], includeCrisis:true};
+  for (const [keys, expected] of [
+    [[], []],
+    [['crisis6','daily','crisis6','unknown'], ['daily','crisis6']],
+  ]) {
+    const {state} = planner.normalizeState({...legacy, enabledCategories:keys}, data);
+    assert.deepEqual(state.enabledCategories, expected);
+    assert(!Object.hasOwn(state, 'includeCrisis'));
+    assert.deepEqual(planner.normalizeState(JSON.parse(JSON.stringify(state)), data).state, state);
+  }
+  for (const includeCrisis of [false, undefined, 'true']) {
+    assert.deepEqual(planner.normalizeState({...legacy, includeCrisis}, data).state.enabledCategories, ['daily']);
+  }
+});
+
+test('凭证入口按类别独立启用，不会合并成免费体力来源', () => {
   const data = fixture();
   data.sources = [
     source('normal', [101], {groupId: 301}),
@@ -269,17 +287,56 @@ test('讨伐开关决定凭证来源可用性，凭证来源不会合并成免�
   ];
   const state = stateWith(roster(1, {1: 101}));
   assert.deepEqual(planner.eligibleSources(state, data).map(s => s.id), ['normal']);
-  state.includeCrisis = true;
+  state.enabledCategories = Object.keys(planner.SOURCE_CATEGORIES);
   assert.equal(planner.eligibleSources(state, data).length, 3);
   assert.equal(planner.plan(state, data).routes[0].source.id, 'normal');
   state.excludedSources = ['normal', 'ticket-412'];
   let result = planner.plan(state, data);
   assert.equal(result.routes[0].source.stamina, null);
   assert.deepEqual(result.routes[0].source.costs.map(c => [c.id, c.count]), [[411, 1]]);
-  state.includeCrisis = false;
+  state.enabledCategories = ['daily'];
   result = planner.plan(state, data);
   assert.equal(result.routes.length, 0);
   assert.equal(result.unresolved.length, 1);
+});
+
+test('同池不同难度各显示一张卡，装备多人共用时仍按实际需求扣减库存', () => {
+  const data = fixture();
+  const crisis = {kind:'crisis', groupId:301, stamina:null, costs:[{type:10,id:411,name:'晶钥石',count:1}]};
+  data.sources = [source('v', [101], crisis), source('vi', [101], {...crisis, difficulty:6})];
+  const state = stateWith(roster(1, {1:101}), roster(2, {1:101}));
+  state.enabledCategories = ['crisis5', 'crisis6'];
+  for (const owned of [0, 1, 2]) {
+    state.owned[101] = owned;
+    const p = planner.plan(state, data);
+    assert.equal(p.missing, 2 - owned);
+    assert.equal(p.total, 2);
+    assert.equal(p.acquired, owned);
+    assert.deepEqual(p.routes.map(r => r.source.id).sort(), owned < 2 ? ['v','vi'] : []);
+    for (const route of p.routes) {
+      assert.equal(route.units, p.missing);
+      assert.deepEqual(route.targets.map(t => t.gearId), [101]);
+      assert.equal(route.characterIds.length, 2 - owned);
+    }
+  }
+});
+
+test('重叠掉落的副本都列出完整目标，切换排序只改变顺序', () => {
+  const data = fixture();
+  data.sources = [source('left', [101, 102]), source('right', [102, 103])];
+  const state = stateWith(roster(1, {1:101}), roster(2, {2:102}), roster(3, {3:103}), roster(4, {3:103}));
+  data.characters.push(character(4));
+  const plan = planner.plan(state, data);
+  assert.deepEqual(plan.routes.map(r => r.targets.map(n => n.gearId)), [[102,103],[101,102]]);
+  assert.equal(plan.missing, 4);
+  state.objective = 'priority';
+  const reordered = planner.plan(state, data);
+  assert.deepEqual(reordered.routes, [...plan.routes].reverse());
+  assert.equal(reordered.missing, 4);
+  state.excludedSources = ['right'];
+  const excluded = planner.plan(state, data);
+  assert.deepEqual(excluded.routes.map(r => r.source.id), ['left']);
+  assert.deepEqual(excluded.unresolved.map(t => t.gearId), [103]);
 });
 
 test('锻造队列按尝试次数累计固定基础材料，可选材料和定向消耗独立保留', () => {
@@ -307,13 +364,13 @@ test('锻造队列按尝试次数累计固定基础材料，可选材料和定�
 const realPath = path.join(__dirname, '..', 'data', 'planner.json');
 test('真实数据：所有可用角色的系统金装可共同规划，稀缺库存按份数处理', () => {
   const data = JSON.parse(fs.readFileSync(realPath, 'utf8'));
-  assert.equal(data.characters.length, 23);
+  assert.equal(data.characters.length, 24);
   assert.equal(data.equipment.length, 96);
   const state = planner.emptyState();
   for (const c of data.characters) assert.equal(planner.addCharacter(state, c), true);
   const result = planner.plan(state, data);
-  assert.equal(result.total, 23 * 5);
-  assert.equal(result.missing, 23 * 5);
+  assert.equal(result.total, data.characters.length * planner.SLOTS.length);
+  assert.equal(result.missing, data.characters.length * planner.SLOTS.length);
   assert.equal(result.emptySlots, 0);
   assert.equal(result.unresolved.length, 0);
   assert.ok(result.routes.length > 0);
@@ -323,7 +380,7 @@ test('真实数据：所有可用角色的系统金装可共同规划，稀缺�
   state.owned[shared.gearId] = 1;
   const after = planner.plan(state, data);
   assert.equal(after.acquired, 1);
-  assert.equal(after.missing, 114);
+  assert.equal(after.missing, result.total - 1);
   assert.equal(needsById(after).get(shared.gearId).missing, shared.total - 1);
   const restored = planner.normalizeState(JSON.parse(JSON.stringify(state)), data);
   assert.deepEqual(restored.warnings, []);

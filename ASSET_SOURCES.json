@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-17",
   "scope": "仅覆盖逐项列出的文件；未列明或来源未确认的文件，不推定为本项目原创。",
   "codeLicense": "GPL-3.0-or-later（仅原创程序代码）",
   "assetLicense": "本项目不授予游戏原素材或其加工版的再授权；截图、裁剪等操作不改变原有权利归属。",
@@ -186,6 +186,32 @@
       "width": 160,
       "height": 160,
       "sha256": "9baa682015c5878c735f646c93e8278a72029844155d701af4d5e6b5e3dcc765"
+    },
+    {
+      "file": "assets/character_104001.png",
+      "category": "game-derived-image",
+      "recordType": "character",
+      "recordId": 104001,
+      "name": "源千代",
+      "source": {
+        "product": "蓝色星原：旅谣",
+        "kind": "游戏客户端头像或装备图标",
+        "resourceVersion": "35102511"
+      },
+      "rightsHolder": "游戏开发商、发行商及其他相关权利人",
+      "projectOriginal": false,
+      "projectCodeLicenseApplies": false,
+      "permissionStatus": "未附公开再分发授权证明",
+      "modifications": [
+        "浏览器渲染截图",
+        "按可见主体裁掉透明空白",
+        "等比缩放至160×160画布",
+        "米白底色及至少8像素留边",
+        "PNG重新编码"
+      ],
+      "width": 160,
+      "height": 160,
+      "sha256": "25b2aae636a27288135b8659ebaa7ea1f1d18b6f2f0e55a3c2c59c376d447940"
     },
     {
       "file": "assets/character_107001.png",

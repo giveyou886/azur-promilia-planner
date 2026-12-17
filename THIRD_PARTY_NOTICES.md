@@ -16,13 +16,13 @@ Copyright (C) 2026 Azur Promilia Planner contributors。
 
 `assets/character_*.png` 和 `assets/equipment_*.png` 是为识别角色／装备而制作的游戏美术截图缩略图：图片在浏览器内渲染后截图，裁掉空白边缘并保留可辨识主体。它们与原创程序代码分开声明，**不在本项目的 GPL 授权范围内**。当前仓库未附加第三方素材的公开再分发授权证明。
 
-文件级范围见 [ASSET_SOURCES.json](ASSET_SOURCES.json)：列出全部 119 张图片的对应角色／装备、游戏数据版本、加工方式、尺寸、成品哈希及许可状态，不包含本机路径或原始提取记录。来源未确认或未列入清单的文件，不推定为本项目原创。
+文件级范围见 [ASSET_SOURCES.json](ASSET_SOURCES.json)：列出全部 120 张图片的对应角色／装备、游戏数据版本、加工方式、尺寸、成品哈希及许可状态，不包含本机路径或原始提取记录。来源未确认或未列入清单的文件，不推定为本项目原创。
 
 当前图片清单中没有被声明为项目原创的独立美术，也没有采用 CC BY-NC 4.0 或其他 CC 许可重新授权游戏素材。将来加入原创图标、社区贡献或混合素材时，仅可对有权授权的新增部分作相应声明；底层游戏或第三方素材保留原权利，原作者已有的明确许可优先，不能直接改贴为 GPL 或非商用许可。
 
 截图、裁剪、缩小和重新编码不能视为获得了原图的公开再分发授权。公开托管或再分发这些素材前，维护者应确认适用的授权或其他法律依据；仅写“版权归原作者”不能代替授权。对既有内容加工不当然获得其权利，可参考[美国版权局对衍生作品与原有内容权利的说明](https://www.copyright.gov/circs/circ14.pdf)；具体适用规则取决于地区和实际使用情形。
 
-若暂不发布图片，可将 `data/planner.json` 中所有角色和装备的 `icon` 设为 `""`、`meta.imageCount` 设为 `0`，将 `ASSET_SOURCES.json` 的 `assets` 清单改为空数组，并从公开目录移除 `assets/` 后重新构建、测试并打包；程序会自动使用文字占位。不要只删图片却保留图片路径。历史版本的原清单可保存在相应版本标签中。
+若暂不发布图片，可将 `data/planner.json` 中所有角色和装备的 `icon` 设为 `""`、`meta.imageCount` 设为 `0`、`meta.imageResourceVersions` 设为 `[]`，将 `ASSET_SOURCES.json` 的 `assets` 清单改为空数组，并从公开目录移除 `assets/` 后重新构建、测试并打包。程序会自动使用文字占位。历史版本的原清单可保存在相应版本标签中。
 
 ## 署名与修改说明
 
@@ -30,9 +30,7 @@ Copyright (C) 2026 Azur Promilia Planner contributors。
 
 本工具可使用以下说明：
 
-> 工具代码：Azur Promilia Planner contributors，GPL-3.0-or-later；游戏内容与图片：《蓝色星原：旅谣》相关权利人所有，本项目不再授权。图片处理：浏览器截图、主体裁剪、等比缩小与底色合成；逐文件范围见 ASSET_SOURCES.json；数据版本见 data/planner.json。
-
-本工具没有使用星原档案室／普罗米利亚星图的点位数据，因此不使用其点位数据署名，也不据其许可声明取得游戏素材权限。维护者建立实际仓库后，可以在 README 和许可页补充真实源码地址；不要把示例占位地址或他人项目地址当成本项目来源。
+> 工具代码由 Azur Promilia Planner contributors 按 GPL-3.0-or-later 提供。游戏内容与图片归《蓝色星原：旅谣》相关权利人所有，本项目不再授权。图片经浏览器截图、主体裁剪、等比缩小与底色合成。逐文件范围见 ASSET_SOURCES.json，数据版本见源码包中的 data/planner.json。
 
 ## 依赖与外部工具
 

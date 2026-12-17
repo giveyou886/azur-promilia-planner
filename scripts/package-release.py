@@ -36,6 +36,11 @@ def main():
         for path in sorted((ROOT / folder).rglob("*")):
             if path.is_file() and path.name not in EXCLUDED_NAMES and path.suffix in {".js", ".json", ".html", ".css", ".py", ".md"} and "__pycache__" not in path.parts:
                 source.append(safe_file(path))
+    issue_templates = ROOT / ".github" / "ISSUE_TEMPLATE"
+    if issue_templates.is_dir():
+        for path in sorted(issue_templates.iterdir()):
+            if path.is_file() and path.suffix in {".yml", ".yaml", ".md"}:
+                source.append(safe_file(path))
     icons = []
     for item in data["characters"] + data["equipment"]:
         if not item.get("icon"):
